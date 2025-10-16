@@ -1,0 +1,117 @@
+:root {
+    --primary-color : #00ac65;
+    --primary-color-light : #EEFFEE;
+    --color-gray-0 : #AAAAAA;
+    --color-gray-1 : #CCCCCC;
+    --color-gray-2 : #FEFEFE;
+    --color-gray-3 : #FFFFFF;
+    --color-red-light:#FFEEEE;
+    --color-red: #fa8484;
+}
+
+body {font-family: Arial, Helvetica, sans-serif; background-color: #EEEEEE;}
+
+ul {list-style-type: none; background-color: var(--color-gray-2); padding:25px; border-radius: 7px;}
+li {display:flexbox; border:2px solid var(--color-gray-3); color:var(--color-gray-0); margin-left: 10px; padding: 0px; width: 810px; cursor: pointer; z-index: 10;}
+li:hover {border:2px solid var(--color-gray-1); background-color: var(--color-gray-1);}
+.headtitle {display: inline-block; width:18%;  padding:7px; background-color: #AAAAAA; color:#666666; font-weight: 600;
+border-bottom: 2px solid #BBBBBB;}
+.col1  {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: var(--color-red-light); color: var(--color-red); }
+.col2  {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: #EEEEEE; color: #868686; }
+.col3  {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: #fcfce1; color: #a0a074; }
+.col4  {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: var(--primary-color-light); color: var(--primary-color); }
+.col5  {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: #EEEEFF; color: #6464f7; }
+.col7  {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: #FFEEEE; color: #fa8484; }
+.col8  {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: #EEEEEE; color: #9d9d9d; }
+.col9  {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: #fcfce1; color: #a0a074; }
+.col10 {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: #EEFFEE; color: #27ee27; }
+.col11 {display: inline-flex; width:18%;  height: 100%; vertical-align:top; padding:7px; background-color: #EEEEFF; color: #6464f7; }
+
+.showtablebutton {display: inline-block; padding: 7px; border-radius: 15px; border: 2px solid #AAAAAA; margin-left: 10px; color:#9d9d9d}
+.showtablebutton:hover {border: 2px solid #525151; background-color: #FFFFFF; color:#525151;}
+
+.cornerbutton {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    text-align: center;
+    padding:7px;
+    border: 2px solid #DDDDDD;
+    background-color: #525151;
+    color:#EEEEEE;
+    float: right;
+}
+
+.thelist {padding: 15px;
+    margin: 15px;}
+
+.titlebutton {
+    display: inline-block; 
+    padding: 7px; 
+    border-radius: 20px; 
+    border: 4px solid var(--primary-color-light) ; 
+    margin-left: 10px; 
+    background-color: var(--primary-color); color: var(--primary-color-light);}
+
+.formtextarea {
+    font-size: 11pt;
+    width: 400px;
+    border: 1px solid #AAAAAA; 
+    border-radius: 7px; 
+    padding: 7px;
+
+}
+
+form {
+    background-color: #FAFAFA; padding:5px; 
+    border-radius: 7px;
+    font-size: 12pt;
+    padding: 15px;
+    display: flexbox;
+}
+
+form span {
+    display: inline-flex;
+    padding: 7px;
+    margin-bottom: 10px;
+    vertical-align: top;
+}
+
+form span label {
+    display: inline-block; 
+    width: 150px;
+    font-size: 12pt;
+    font-weight: 600;
+    text-align: end;
+    margin-right: 15px;
+    padding-top: 5px;
+}
+
+form span input {     
+    font-size: 11pt;
+    width: 400px;
+    border: 1px solid #AAAAAA; 
+    border-radius: 7px; 
+    padding: 7px;
+}
+
+form span select {
+    font-size: 11pt;
+    border: 1px solid #AAAAAA; 
+    width: 414px;
+}
+
+.bottombuttonspan {
+    display: flexbox;
+    width: 400px;
+}
+
+.buttonclass {
+    font-size: 12pt;
+    padding:7px;
+    margin: 7px;
+    width: 20%;
+    float: inline-end;
+}
+

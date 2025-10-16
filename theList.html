@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The List</title>
+    <script src="datacore.js"></script>
+    <script src="types.js"></script>
+    <script src="form.js"></script>
+    <script src="theList.js"></script>
+    <link rel="stylesheet" href="theList.css" />
+    <script>
+globaldata = [
+    {"_id":1,"_type":"inbox_item","title":"Some Title","timestamp":"2025-10-01","from":"Clauss","assignedTo":"userA","status":"NEW"},
+    {"_id":2,"_type":"inbox_item","title":"Ändringsförslag","timestamp":"2025-10-02","from":"Clauss","assignedTo":"userA","status":"INPROGRESS"},
+    {"_id":3,"_type":"inbox_item","title":"Inbjudan","timestamp":"2025-10-01","from":"Clauss","assignedTo":"userA","status":"INPROGRESS"},
+    {"_id":4,"_type":"inbox_item","title":"","timestamp":"2025-10-02","from":"Proserpina","assignedTo":"userA","status":"ONHOLD"},
+    {"_id":5,"_type":"inbox_item","title":"","timestamp":"2025-10-04","from":"Trine","assignedTo":"userA","status":"ONHOLD"},
+    {"_id":6,"_type":"inbox_item","title":"","timestamp":"2025-10-03","from":"Clauss","assignedTo":"userB","status":"NEW"},{"_id":"15306567-4376-4e2c-b8a7-5af4da3d82e6","_type":"ticket_item","ticket_id":"ticket-1","assignedTo":"userA","description":"Om man uppdaterar user-tabellen och byter namn på en användare så uppdateras inte värden på de inbox-items som har user som enum.","status":"NEW","title":"När enums uppdateras följer inte beroenden med i data."},{"_id":7,"_type":"user","username":"userA","password":"abcde_a","roles":[""]},
+    {"_id":8,"_type":"user","username":"userB","password":"abcde_b","roles":[""]},
+    {"_id":9,"_type":"user","username":"userC","password":"abcde_c","roles":[""]},
+    {"_id":10,"_type":"user","username":"userD","password":"abcde_d","roles":[""]},
+    {"_id":11,"_type":"role","role_id":"admin","creates":["inbox_item","user","role"],"reads":["inbox_item","user","role"],"updates":["inbox_item","user","role"],"deletes":["inbox_item","user","role"]},
+    {"_id":12,"_type":"role","role_id":"user","creates":["inbox_item"],"reads":["inbox_item"],"updates":["inbox_item"],"deletes":["inbox_item"]},
+    {"_id":13,"_type":"role","role_id":"viewer","creates":[],"reads":["inbox_item"],"updates":[],"deletes":[]},
+    {"_id":132,"_type":"role","role_id":"developer","creates":["enum_user_id","enum_inbox_item_status","role"],"reads":["inbox_item"],"updates":[],"deletes":[]},
+    {"_id":14,"_type":"inbox_item_status","val1":"NEW"},
+    {"_id":15,"_type":"inbox_item_status","val1":"ASSIGNED"},{"_id":16,"_type":"inbox_item_status","val1":"INPROGRESS"},
+    {"_id":17,"_type":"inbox_item_status","val1":"PENDING"},
+    {"_id":18,"_type":"inbox_item_status","val1":"ONHOLD"},{"_id":19,"_type":"inbox_item_status","val1":"COMPLETED_DONE"},
+    {"_id":20,"_type":"inbox_item_status","val1":"COMPLETED_ABORTED"},
+    {"_id":21,"_type":"enum_user_id","references_type":"user","references_field":"username"},
+    {"_id":22,"_type":"enum_inbox_item_status","references_type":"inbox_item_status","references_field":"val1"},
+    {"_id":23,"_type":"_meta_toc","type_ref":"inbox_item"},{"_id":23,"_type":"_meta_toc","type_ref":"ticket_item"},
+    {"_id":24,"_type":"_meta_toc","type_ref":"user"},{"_id":25,"_type":"_meta_toc","type_ref":"role"},
+    {"_id":26,"_type":"_meta_toc","type_ref":"inbox_item_status"},{"_id":27,"_type":"_meta_toc","type_ref":"enum_user_id"},
+    {"_id":28,"_type":"_meta_toc","type_ref":"enum_inbox_item_status"},
+    {"_id":"54fe1712-7502-4f93-a324-e831a735ad27","_type":"ticket_item","ticket_id":"ticket-2","title":"Implementera en räknare-typ","description":"undefined","assignedTo":"userB","status":"NEW"},
+    {"_id":"1ced08ca-62c0-447c-816a-f790b817fb18","_type":"ticket_item","ticket_id":"ticket-3","title":"Implementera valideringsregler ","description":"Valideringsreglerna skall triggas vid uppdatering av fält i en datatyp.","assignedTo":"userA","status":"NEW"}
+]
+
+const itemModels2 = {
+    "inbox_item":{
+        "cols" : 5,
+        "colnames" :   ["Time",       "Title", "From",  "Assigned To", "Status"],
+        "colmapping" : [ "timestamp", "title", "from", "assignedTo",  "status"],
+        "types" : {"_id": T_hidden, "_type": T_hidden, "timestamp": T_date, "title": T_text, "from": T_text, "assignedTo": new T_enum_ref("enum_user_id"), "status": new T_enum_ref("enum_inbox_item_status")}
+    },
+
+    "ticket_item":{
+        "cols" : 5,
+        "colnames" :   ["Ticket ID", "Title", "Description", "Assigned To", "Status"],
+        "colmapping" : [ "ticket_id", "title", "description", "assignedTo",  "status"],
+        "types" : {"_id": T_hidden, "_type": T_hidden, "ticket_id": T_text, "title" : T_text, "description": T_textarea, "assignedTo": new T_enum_ref("enum_user_id"), "status": new T_enum_ref("enum_inbox_item_status")}
+    },
+
+    "user": {
+        "cols" : 3,
+        "colnames" : ["User Name", "Password", "Roles"],
+        "colmapping" : [ "username", "password", "roles"],
+        "types" : {"_id": T_hidden, "_type": T_hidden, "username": T_text, "password": T_password,  "roles": T_text}
+    },
+
+    "role": {
+        "cols" : 5,
+        "colnames" :   ["Role",    "Creates", "Reads", "Updates", "Deletes"],
+        "colmapping" : ["role_id", "creates", "reads", "updates", "deletes"],
+        "types" : {"_id": T_hidden, "_type": T_hidden, "role_id": T_text, "creates": T_text, "reads": T_text, "updates": T_text, "deletes": T_text}
+    },
+
+    "inbox_item_status" : {
+        "cols" : 1,
+        "colnames" :   ["Value"],
+        "colmapping" : ["val1",],
+        "types" : {"_id": T_hidden, "_type": T_hidden, "val1": T_text}
+    },
+
+    "enum_user_id" : {
+        "cols" : 2,
+        "colnames" :   ["References type", "References fields"],
+        "colmapping" : ["references_type", "references_fields"],
+        "types" : {"_id": T_hidden, "_type": T_hidden, "references_type": T_text, "references_fields": T_text}
+    },
+
+    "enum_inbox_item_status" : {
+        "cols" : 2,
+        "colnames" :   ["References type", "References fields"],
+        "colmapping" : ["references_type", "references_fields"],
+        "types" : {"_id": T_hidden, "_type": T_hidden, "references_type": T_text, "references_fields": T_text}
+    }
+
+}
+
+    </script>
+</head>
+<body>
+    <h3 class="titlebutton">TheList Framework</h3>
+    <span id="tableofcontent"></span>
+    <span id="themainlistcontainer" class="thelist"></span>
+    <span id="theformcontainer"></span>
+    <script>
+        DC.setEnv("listcontainer", "themainlistcontainer")
+        DC.setEnv("formcontainer", "theformcontainer")
+
+        function clearBoard(){
+            document.querySelector("#themainlistcontainer").innerHTML = ""
+            document.querySelector("#theformcontainer").innerHTML = ""
+        }
+
+        renderToc(globaldata, itemModels2, "tableofcontent")
+        renderExportButton("tableofcontent")
+    </script>
+</body>
+
+</html>
